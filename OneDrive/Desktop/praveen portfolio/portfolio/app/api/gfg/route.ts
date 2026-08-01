@@ -61,7 +61,7 @@ export async function GET() {
       if (res.ok) {
         const text = await res.text();
         // Extract JSON data embedded in page
-        const match = text.match(/__NEXT_DATA__\s*=\s*({.*?})\s*<\/script>/s);
+        const match = text.match(/__NEXT_DATA__\s*=\s*([\s\S]*?)\s*<\/script>/);
         if (match) {
           const pageData = JSON.parse(match[1]);
           const userData = pageData?.props?.pageProps?.userInfo;
